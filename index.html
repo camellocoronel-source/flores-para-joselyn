@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Joselyn 💛</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom, #fff3b0, #ffdf6c);
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 60px;
+    color: #b8860b;
+    font-size: 42px;
+}
+
+p {
+    font-size: 20px;
+    color: #5a4a00;
+    padding: 20px;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #5a4a00;
+}
+
+button:hover {
+    background: #ffdb4d;
+}
+
+.mensaje {
+    display: none;
+    font-size: 22px;
+    margin-top: 20px;
+    color: #5a4a00;
+}
+
+.flor {
+    position: absolute;
+    font-size: 30px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    0% { transform: translateY(-10%); }
+    100% { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌻 Para ti, Joselyn 💛</h1>
+
+<p>
+Porque llegaste a mi vida y la llenaste de luz ✨<br>
+Porque tu sonrisa es lo mejor que tengo 😊<br><br>
+Hoy no tengo flores reales…<br>
+pero te regalo estas con todo mi corazón 💛
+</p>
+
+<button onclick="mostrarMensaje()">Presiona aquí 💛</button>
+
+<div class="mensaje" id="mensaje">
+    🌻 Joselyn, eres lo mejor que me ha pasado 💛<br>
+    Te quiero muchísimo 😍
+</div>
+
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/Perfect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function mostrarMensaje() {
+    document.getElementById("mensaje").style.display = "block";
+}
+
+function crearFlor() {
+    const flor = document.createElement("div");
+    flor.classList.add("flor");
+    flor.innerHTML = "🌻";
+    flor.style.left = Math.random() * 100 + "vw";
+    flor.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(flor);
+
+    setTimeout(() => {
+        flor.remove();
+    }, 5000);
+}
+
+setInterval(crearFlor, 300);
+</script>
+
+</body>
+</html>
